@@ -133,144 +133,34 @@
 //     </section>
 //   );
 // }
-import React from "react";
-import styles from "./Services.module.css";
-import {
-  PhoneCall,
-  CalendarDays,
-  Clock3,
-  Check,
-  ArrowUpRight,
-} from "lucide-react";
+"use client";
 
-const services = [
-  {
-    id: "overflow",
-    type: "blue",
-    badge: "Flexible Support",
-    icon: <PhoneCall size={23} strokeWidth={1.8} />,
-    title: "Overflow Reception",
-    description:
-      "Keep patient communication moving during busy periods with additional reception support when your front desk needs it.",
-    suitable:
-      "Practices with an existing team that needs extra support during peak hours.",
-    features: [
-      "Peak-hour call overflow",
-      "Professional call and message handling",
-      "Appointment and follow-up requests",
-      "Coverage based on an agreed schedule",
-    ],
-    package: "overflow",
-    number: "01",
-  },
-  {
-    id: "dedicated",
-    type: "teal",
-    badge: "Regular Coverage",
-    icon: <CalendarDays size={23} strokeWidth={1.8} />,
-    title: "Business-Hours Reception",
-    description:
-      "Get consistent reception support throughout agreed business hours, helping your practice manage everyday patient communication.",
-    suitable:
-      "Independent primary care, family medicine and specialty practices.",
-    features: [
-      "Agreed weekday coverage",
-      "Call answering and scheduling support",
-      "Clinic-approved scripts",
-      "Defined escalation procedures",
-    ],
-    package: "dedicated",
-    number: "02",
-  },
-  {
-    id: "extended",
-    type: "amber",
-    badge: "Extended Coverage",
-    icon: <Clock3 size={23} strokeWidth={1.8} />,
-    title: "Extended-Hours Reception",
-    description:
-      "Explore additional coverage options for evenings, weekends and after-hours patient communication.",
-    suitable:
-      "Practices exploring coverage beyond their regular business hours.",
-    features: [
-      "Evening and weekend options",
-      "After-hours call handling",
-      "Clinic-approved routing",
-      "Availability confirmed in advance",
-    ],
-    package: "extended",
-    number: "03",
-  },
-];
+import OverflowReception from "@/components/services/OverflowReception";
+import DedicatedReception from "@/components/services/DedicatedReception";
+import ExtendedReception from "@/components/services/ExtendedReception";
+import styles from "./Services.module.css";
 
 export default function Services() {
   return (
-    <section
-      className="section"
-      id="services"
-      aria-labelledby="services-title"
-    >
+    <section className="section" id="services" aria-labelledby="services-title">
       <div className="container">
         <div className="section-head">
-          <div className="kicker">HOW WE SUPPORT YOUR PRACTICE</div>
-          <h2 id="services-title">
-            Reception support that works around your practice.
-          </h2>
+          <div className="kicker">CareLine services</div>
+          <h2 id="services-title">Reception support for every kind of day</h2>
           <p>
-            From busy-hour backup to regular and extended coverage,
-            find the right level of support for your clinic.
+            Flexible call and appointment support, shaped around your clinic&apos;s approved workflows and agreed schedule.
           </p>
         </div>
 
         <div className={styles.servicesGrid}>
-          {services.map((item) => (
-            <article
-              key={item.id}
-              className={`${styles.serviceCard} ${styles[item.type]}`}
-            >
-              <div className={styles.cardTop}>
-                <div className={styles.iconbox} aria-hidden="true">
-                  {item.icon}
-                </div>
-                <span className={styles.number}>{item.number}</span>
-              </div>
-
-              <span className={styles.badge}>{item.badge}</span>
-
-              <h3>{item.title}</h3>
-
-              <p className={styles.description}>
-                {item.description}
-              </p>
-
-              <div className={styles.suitableClinic}>
-                <span className={styles.suitableLabel}>
-                  IDEAL FOR
-                </span>
-                <p>{item.suitable}</p>
-              </div>
-
-              <ul className={styles.featureList}>
-                {item.features.map((feature) => (
-                  <li key={feature}>
-                    <span className={styles.checkIcon}>
-                      <Check size={13} strokeWidth={2.5} />
-                    </span>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-
-              <a
-                className={styles.packageCta}
-                href={`/contact?package=${item.package}#form`}
-              >
-                <span>Request a Custom Quote</span>
-                <ArrowUpRight size={17} aria-hidden="true" />
-              </a>
-            </article>
-          ))}
+          <OverflowReception />
+          <DedicatedReception />
+          <ExtendedReception />
         </div>
+
+        <p className={styles.servicesNote}>
+          Coverage and staffing are confirmed around your clinic&apos;s needs before onboarding.
+        </p>
       </div>
     </section>
   );

@@ -1,183 +1,186 @@
 .servicesGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(16px, 2.5vw, 24px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 24px);
 }
 
 .serviceCard {
-  background: #ffffff;
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 410px;
+  flex-direction: column;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: clamp(22px, 3vw, 32px);
+  background: #ffffff;
+  padding: clamp(24px, 3vw, 32px);
   box-shadow: var(--shadow-sm);
-  transition: all var(--transition-normal);
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  overflow: hidden;
+  transition:
+    transform var(--transition-normal),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-normal);
 }
 
-.serviceCard::before {
+.serviceCard::after {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: transparent;
-  transition: background var(--transition-fast);
+  z-index: 0;
+  right: -58px;
+  bottom: -58px;
+  width: 150px;
+  height: 150px;
+  border: 1.5px solid rgba(28, 155, 145, 0.38);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 12px rgba(28, 155, 145, 0.028),
+    0 0 0 24px rgba(28, 155, 145, 0.018);
+  pointer-events: none;
+}
+
+.serviceCard > * {
+  position: relative;
+  z-index: 1;
 }
 
 .serviceCard:hover {
   transform: translateY(-5px);
-  border-color: #c9dbeb;
+  border-color: #bdd1e2;
   box-shadow: var(--shadow-lg);
 }
 
-.cardBlue:hover::before {
-  background: linear-gradient(90deg, var(--blue), #4a8df8);
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
 }
 
-.cardTeal:hover::before {
-  background: linear-gradient(90deg, var(--teal), #34d399);
-}
-
-.cardAmber:hover::before {
-  background: linear-gradient(90deg, #d97706, #fbbf24);
-}
-
-.iconbox {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: #eaf1ff;
-  color: var(--blue);
+.iconWrap {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
-  margin-bottom: 22px;
-  transition: transform var(--transition-fast);
+  border-radius: 14px;
 }
 
-.serviceCard:hover .iconbox {
-  transform: scale(1.08);
-}
-
-.iconboxTeal {
-  background: #e4f7f2;
-  color: #128878;
-}
-
-.iconboxAmber {
-  background: #fef3e2;
-  color: #b46b08;
-}
-
-.badge {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 3px 8px;
-  border-radius: 6px;
-  display: inline-block;
-  margin-bottom: 12px;
-  width: fit-content;
-}
-
-.badgeBlue {
+.overflowCard .iconWrap {
   background: #edf4fe;
   color: var(--blue);
 }
 
-.badgeTeal {
-  background: #e1f7f1;
-  color: var(--teal);
+.dedicatedCard .iconWrap {
+  background: #e4f7f2;
+  color: #128878;
 }
 
-.badgeAmber {
-  background: #fef3e2;
+.extendedCard .iconWrap {
+  background: #fff1d9;
   color: #b46b08;
 }
 
-.serviceCard h3 {
-  margin: 0 0 12px;
-  color: var(--navy);
-  font-size: 1.25rem;
+.serviceBadge {
+  border-radius: var(--radius-full);
+  padding: 7px 10px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
 }
 
-.serviceCard p {
-  color: #556c80;
+.blueBadge {
+  background: #edf4fe;
+  color: var(--blue);
+}
+
+.tealBadge {
+  background: #e4f7f2;
+  color: #128878;
+}
+
+.amberBadge {
+  background: #fff1d9;
+  color: #9a5c08;
+}
+
+.serviceCard h3 {
+  min-height: 58px;
+  margin: 0 0 10px;
+  color: var(--navy);
+  font-size: clamp(1.2rem, 1.1rem + 0.35vw, 1.38rem);
+}
+
+.cardLead {
+  min-height: 48px;
+  margin: 0 0 18px;
+  color: var(--muted);
   font-size: 0.94rem;
-  line-height: 1.6;
-  margin-bottom: 20px;
+  line-height: 1.55;
 }
 
 .featureList {
-  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: auto;
-  padding-top: 18px;
+  gap: 11px;
+  margin: 0 0 24px;
+  padding: 18px 0 0;
   border-top: 1px solid #edf2f7;
+  list-style: none;
 }
 
-.featureItem {
+.featureList li {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  font-size: 0.84rem;
   color: #486177;
+  font-size: 0.84rem;
+  line-height: 1.45;
 }
 
-.featureIcon {
-  color: var(--teal);
+.featureList svg {
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: 1px;
+  color: var(--teal);
 }
 
-.suitableClinic {
-  margin: -8px 0 16px;
-  color: #486177;
-  font-size: 0.84rem;
-}
-
-.suitableClinic strong {
-  color: var(--navy);
-}
-
-.packageCta {
-  width: 100%;
-  min-height: 44px;
-  margin-top: 18px;
-  border: 1px solid #c8d9e7;
-  border-radius: var(--radius-md);
-  background: #ffffff;
-  color: var(--navy);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 0.86rem;
-  font-weight: 800;
-  transition: all var(--transition-fast);
-}
-
-.packageCta:hover {
-  color: var(--blue);
-  border-color: #a9c8e8;
-  background: #f8fbff;
-  transform: translateY(-1px);
+.servicesNote {
+  max-width: 620px;
+  margin: 22px auto 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.82rem;
 }
 
 @media (max-width: 960px) {
   .servicesGrid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .extendedCard {
+    grid-column: 1 / -1;
+    width: calc(50% - 8px);
+    justify-self: center;
   }
 }
 
 @media (max-width: 640px) {
   .servicesGrid {
     grid-template-columns: 1fr;
+  }
+
+  .serviceCard {
+    min-height: 390px;
+  }
+
+  .extendedCard {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .serviceCard h3,
+  .cardLead {
+    min-height: 0;
   }
 }

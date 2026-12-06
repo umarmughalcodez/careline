@@ -1,3 +1,250 @@
+/* .stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 3vw, 32px);
+  position: relative;
+}
+
+.stepCard {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 3vw, 32px);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all var(--transition-normal);
+}
+
+.stepCard:hover {
+  transform: translateY(-4px);
+  border-color: #bcd9fa;
+  box-shadow: var(--shadow-md);
+}
+
+.stepTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.stepNum {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--teal);
+  letter-spacing: 0.1em;
+  background: var(--teal-subtle);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+.stepIcon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #f0f7ff;
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+}
+
+.stepCard h3 {
+  color: var(--navy);
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.stepCard p {
+  font-size: 0.94rem;
+  color: #586f84;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.deliverable {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--pale);
+  border-left: 3px solid var(--teal);
+  font-size: 0.8rem;
+  color: #3b5368;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.workflowExample {
+  margin-top: clamp(28px, 4vw, 44px);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 3vw, 32px);
+  box-shadow: var(--shadow-sm);
+}
+
+.workflowHeading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.workflowHeading h3 {
+  margin-top: 6px;
+}
+
+.workflowLabel {
+  display: inline-block;
+  color: var(--teal);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.workflowSteps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.workflowSteps li {
+  border-top: 2px solid #b9d9f4;
+  padding-top: 12px;
+}
+
+.workflowSteps li span {
+  display: block;
+  color: var(--blue);
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.workflowSteps li p {
+  color: #586f84;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.workflowNote {
+  margin-top: 18px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--pale);
+  color: #52697d;
+  font-size: 0.8rem;
+}
+
+.demoIntro {
+  background: #f7fafc;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.demoIntro p {
+  margin: 0 0 8px;
+  color: #52697d;
+}
+
+.demoIntro .btn {
+  margin-top: 10px;
+}
+
+.demoCard {
+  border: 1px solid #cfe0ed;
+  border-radius: var(--radius-md);
+  padding: clamp(18px, 3vw, 26px);
+  background: linear-gradient(135deg, #fafdff, #f1f8f7);
+}
+
+.demoProgress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: #566b80;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.demoProgress>div {
+  flex: 1;
+  height: 5px;
+  background: #dde8ef;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.demoProgress>div span {
+  display: block;
+  height: 100%;
+  background: var(--teal);
+}
+
+.demoSpeaker {
+  color: var(--blue);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.demoCard h4 {
+  margin: 5px 0 10px;
+}
+
+.demoText {
+  font-size: 1.05rem;
+  color: var(--navy);
+  line-height: 1.55;
+}
+
+.demoDetail {
+  color: #566b80;
+  font-size: 0.84rem;
+}
+
+.demoActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+@media (max-width: 860px) {
+  .stepsGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .workflowSteps {
+    grid-template-columns: 1fr;
+  }
+
+  .workflowSteps li {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 520px) {
+  .demoActions {
+    flex-direction: column-reverse;
+  }
+
+  .demoActions .btn {
+    width: 100%;
+  }
+} */
+
 .stepsGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

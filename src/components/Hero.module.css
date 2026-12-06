@@ -474,3 +474,18 @@
   color: var(--teal); /* swap to var(--blue) if you prefer */
   z-index: 10;
 }
+
+
+.flipLine {
+  display: block;
+  position: relative;
+  height: 1.25em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .flipLine {
+    font-size: 0.85em;
+  }
+}

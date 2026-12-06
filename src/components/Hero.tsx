@@ -59,12 +59,13 @@ export default function Hero() {
           </div>
 
           <h1 className={styles.heroHeading}>
-            Never Miss Another
-            <br />
-            <FlipWords
-              words={["Patient Call.", "New Patient.",  "Patient Follow-Up.", "Appointment.", "Patient Query.", ]}
-            />
-          </h1>
+  Never Miss Another
+  <span className={styles.flipLine}>
+    <FlipWords
+      words={["Patient Call.", "New Patient.", "Patient Follow-Up.", "Appointment.", "Patient Query."]}
+    />
+  </span>
+</h1>
 
           <p className={styles.heroLead}>
             <strong>Professional virtual receptionist support for U.S. medical practices.</strong>{" "}
